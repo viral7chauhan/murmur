@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --color-ink: #07080c;
+  --color-veil: #10131a;
+  --color-ivory: #f4efe6;
+  --color-muted: #a8a295;
+  --color-gold: #e7c27a;
+  --color-teal: #3ecfb2;
+  --color-ember: #e07a4a;
+  --color-line: #2c2e36;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html,
+  body {
+    height: 100%;
+    margin: 0;
+    background: var(--color-ink);
+    color: var(--color-ivory);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+.murmur-vignette {
+  background: radial-gradient(ellipse at center, transparent 42%, var(--color-ink) 100%);
+  opacity: 0.72;
+}
+
+.murmur-paused {
+  top: max(1rem, env(safe-area-inset-top));
+}
+
+.murmur-panel {
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  max-height: 62dvh;
+  box-shadow: 0 24px 70px rgb(0 0 0 / 0.48);
+}
+
+@media (min-width: 768px) {
+  .murmur-panel {
+    bottom: 1.25rem;
+    width: 22.5rem;
+    max-height: min(42rem, calc(100dvh - 2.5rem));
+  }
+}
+
+.murmur-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.murmur-range::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--color-gold) var(--pct, 0%),
+    var(--color-line) var(--pct, 0%)
+  );
+}
+
+.murmur-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: -0.5rem;
+  border-radius: 999px;
+  background: var(--color-ivory);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-gold) 32%, transparent);
+}
+
+.murmur-range::-moz-range-track {
+  height: 2px;
+  border-radius: 999px;
+  background: var(--color-line);
+}
+
+.murmur-range::-moz-range-progress {
+  height: 2px;
+  border-radius: 999px;
+  background: var(--color-gold);
+}
+
+.murmur-range::-moz-range-thumb {
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-ivory);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-gold) 32%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .murmur-panel,
+  .murmur-panel * {
+    transition: none !important;
+  }
+}
